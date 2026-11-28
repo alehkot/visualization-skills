@@ -30,6 +30,12 @@ An invented same-month source records delayed deliveries: **A: 20/100**, **B: 40
 
 A control brief stating “B had about 2.67 times A's odds of recorded delay” is valid for these counts. A separately supplied adjusted OR with its interval can also remain an odds-only row when no compatible baseline supports probabilities. Use **1** as the reference for ratio values, or **0** for explicitly plotted log-ratio values. Without a rendering, these are source/claim checks, not measured mark or legibility findings.
 
+## Check identity before accepting a paired change
+
+For a connected before/after display or a claim about within-entity change, trace each pair to the same source identifier. Check matched coverage and separate unmatched records. Equal counts, the same sort order, or period averages alone do not show which observations belong together. Accept a clearly scoped comparison of separate period summaries without requiring any matching.
+
+In an invented machine-score record, **A: 60 → 65**, **B: 70 → 74**, **C: 95 before only**, and **D: 50 after only**. “The observed period means fell from **75 to 63**, three scores per period, with a changed roster” is supported. “The same machines fell by 12 points on average” is not: only **A and B** have pairs and their mean change is **+4.5 points**. Do not link C to D or extend the matched result to all machines. If only the period means and counts are supplied, mark the paired claim unverified instead of inventing a replacement.
+
 ## Inspect marks independently of labels
 
 For an actual rendering, compare mark positions and extents with the stated scale. Use a clear view or available geometry when needed. Do not invent exact pixel measurements from a fuzzy screenshot.
@@ -229,6 +235,8 @@ Name the location, affected comparison, supporting source or internal arithmetic
 Accept legitimate conventions and summaries when no material mismatch is established. A preference for dots over bars is not itself evidence that the existing explanation fails.
 
 ## Basis and limits
+
+- [NIST's analysis of paired observations](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm) defines a paired difference using corresponding measurements. The machine scores are invented; they do not establish causal effects or reader comprehension.
 
 - [BLS CPI concepts](https://www.bls.gov/opub/hom/cpi/concepts.htm) distinguishes a change since the base period from a comparison of absolute price levels. [BLS rebasing guidance](https://www.bls.gov/cpi/factsheets/rebasing.htm) explains what changing the reference period preserves. These sources motivate the distinction; the visit counts are invented and do not measure reader comprehension.
 

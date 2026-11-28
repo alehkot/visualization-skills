@@ -47,6 +47,12 @@ When bar length encodes magnitude, define a meaningful zero baseline. A truncate
 
 Do not use area, volume, or width casually for emphasis when it also appears to encode a number. If area carries value, doubling a symbol's radius quadruples its area. A qualitative flow should not acquire unsupported quantitative widths. Keep decorative emphasis separate from measured magnitude.
 
+## Match entities before drawing change
+
+For “How did the same entities change?”, match on a source-backed identifier and compare the two values for each matched entity. Connect only verified pairs, never equal ranks or row positions. Label the number of matched pairs and keep unmatched observations apart if they matter. Equal sample sizes do not establish matching, and complete pairs need not represent everyone measured. If pairing is unavailable, show each period's observed summary without calling its difference individual change.
+
+In an invented machine-score record, **A: 60 → 65**, **B: 70 → 74**, **C: 95 before only**, and **D: 50 after only**. The means of the three available scores per period fall **75 → 63**, but the average change for matched machines **A and B** is **+4.5 points**. Use two connected pairs or two change marks for the matched question. A period-summary view may keep 75 and 63, with the changing roster explicit. Neither result attributes the change to an intervention.
+
 ## Read stacked components between their boundaries
 
 In an ordinary nonnegative additive stack, a component's amount is the difference between its upper and lower boundaries in axis units, not its upper boundary's value. An upper edge can rise while that component shrinks because the components below it grew. Identify the layer and both boundaries before describing its trend. For a zero-based stack covering the whole, the outer top edge represents the total; an interior boundary represents only the subtotal below it. Do not transfer either reading to one component.
@@ -236,6 +242,8 @@ For “What share of faulty parts were flagged?”, use **90/100 = 90%**. For �
 A correctly labeled explanation of the first question need not also teach the second. If only “90% of faulty parts were flagged” were supplied, it would not establish the share faulty among all flagged parts. Preserve that limit rather than inventing the sound-part counts.
 
 ## Basis and limits
+
+- [NIST's analysis of paired observations](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm) defines a paired difference using corresponding measurements. The machine scores are invented; they do not establish causal effects or reader comprehension.
 
 - [BLS CPI concepts](https://www.bls.gov/opub/hom/cpi/concepts.htm) distinguishes a change since the base period from a comparison of absolute price levels. [BLS rebasing guidance](https://www.bls.gov/cpi/factsheets/rebasing.htm) explains what changing the reference period preserves. These sources motivate the distinction; the visit counts are invented and do not measure reader comprehension.
 
