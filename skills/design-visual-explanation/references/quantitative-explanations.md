@@ -75,6 +75,12 @@ An invented record gives **A: 40 then 60 orders** and **B: 900 then 700 orders**
 
 As a control, one temperature series with matched **0–100°C** and **32–212°F** axes has a fixed conversion, **°F = 1.8 × °C + 32**. Corresponding ticks, including **50°C = 122°F**, occupy the same positions. This is not two independently scaled series and does not need to be rejected for having a second axis.
 
+## Match a log scale to a ratio question
+
+Prefer a linear display when readers need differences in the original units. A clearly labeled ordinary positive log axis can be useful when readers need to compare proportional changes across different magnitudes. Equal vertical distances represent equal ratios, not equal additions. Label ticks in the original units and state the comparison in words rather than assuming the reader will infer it from the grid.
+
+An invented record gives comparable counts in three equally spaced months: **10 → 20 → 40**, the two rises are equally tall on a log axis because both are doublings. For “How many more than in the previous month?”, show **+10 and +20** with a linear difference display or direct labels, not equal additions inferred from the line. An observed zero or negative value does not fit a positive log axis; preserve it in a linear view or a companion table when relevant. Do not replace it with a convenient positive number or let a positive-only subset masquerade as the whole record.
+
 ## Keep a base-100 comparison about change
 
 For comparable counts or other quantities with a meaningful zero and a positive base value, a base-100 value is 100 times the observation divided by that series' value in the stated base period. Use the same base period for cross-series comparisons; retain each denominator in the handoff, and label the display with the period and “= 100.” Do not quietly use each series' first available date when they differ. If data do not support a shared base, show original units or state the different windows rather than treating them as equivalent.
@@ -242,6 +248,8 @@ For “What share of faulty parts were flagged?”, use **90/100 = 90%**. For �
 A correctly labeled explanation of the first question need not also teach the second. If only “90% of faulty parts were flagged” were supplied, it would not establish the share faulty among all flagged parts. Preserve that limit rather than inventing the sound-part counts.
 
 ## Basis and limits
+
+- [D3 log-scale documentation](https://d3js.org/d3-scale/log) describes the logarithmic position transform and its domain restriction. [ONS axis guidance](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) explains why linear scales are usually easier to read. The monthly-count contrast checks the arithmetic, not reader performance.
 
 - [NIST's analysis of paired observations](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm) defines a paired difference using corresponding measurements. The machine scores are invented; they do not establish causal effects or reader comprehension.
 

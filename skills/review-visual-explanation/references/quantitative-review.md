@@ -74,6 +74,12 @@ An invented brief supplies **A: 40 then 60 orders**, **B: 900 then 700 orders**,
 
 A repair can use a shared order scale and source-backed values for the magnitude comparison. The control claim “A rose while B fell” is supported by these two observations. Neither version establishes intermediate-month values. Another control is one temperature series with correctly matched **0–100°C** and **32–212°F** scales, including **50°C = 122°F**. Its second axis is a conversion, not an independent-scale defect. With no rendering, these are checks of the supplied specification, not evidence of actual tick placement or legibility.
 
+## Check what distance on a log axis means
+
+Verify the stated scale and, when a rendering is available, its tick values and spacing. On an ordinary positive log scale, equal distances represent equal ratios, not equal changes in the original units. A correctly plotted series can still have an incorrect headline. Check whether observed zeros or negative values were silently dropped or replaced to fit the positive domain. An observed zero is not a missing measurement; ask for a representation that preserves it when it matters to the question.
+
+For an invented series of comparable monthly counts **10 → 20 → 40** at equal time intervals, a log-scale line can legitimately show two equal rises: both intervals doubled. A caption claiming “the same number was added each month” is contradicted by **+10 and +20**. Repair the caption if relative growth is the question, or show the changes in original units if additions are the question. Do not flag the correct doubling caption simply because a linear plot would look different. If an adjacent genuine zero is in scope, a positive-only view can be labeled as such but cannot silently stand in for the full record. With only a brief and values, verify the arithmetic and proposed scale, not the actual position of marks.
+
 ## Check what a base-100 index can establish
 
 Identify the base period. When raw values are available, check the plotted values against each series’ own denominator. If the claim compares growth over the same interval, check that the periods actually match; “first observation = 100” may hide different start dates. With invented visits, Oak moves from **100 to 150**, Pine from **400 to 480**. Their correctly plotted January-based February indices are **150 and 120**, respectively. “Oak had more visits” is false even though Oak's index is higher. For a relative-growth task, use “Oak grew more in percentage terms” (**+50% vs +20%**). For a volume task, use the original counts (**Oak 150 vs Pine 480 visits**). Accept the same indexed marks with a correctly scoped percentage-growth headline. If raw levels are unavailable, flag the volume claim as unsupported rather than guessing the other way.
@@ -235,6 +241,8 @@ Name the location, affected comparison, supporting source or internal arithmetic
 Accept legitimate conventions and summaries when no material mismatch is established. A preference for dots over bars is not itself evidence that the existing explanation fails.
 
 ## Basis and limits
+
+- [D3 log-scale documentation](https://d3js.org/d3-scale/log) describes the logarithmic position transform and its domain restriction. [ONS axis guidance](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) explains why linear scales are usually easier to read. The monthly-count contrast checks the arithmetic, not reader performance.
 
 - [NIST's analysis of paired observations](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm) defines a paired difference using corresponding measurements. The machine scores are invented; they do not establish causal effects or reader comprehension.
 
