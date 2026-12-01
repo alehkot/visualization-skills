@@ -24,8 +24,21 @@ def _heading_text(title: str) -> str:
     return collect(_MARKDOWN.parseInline(title)[0].children or [])
 
 
-def unfenced_lines(text: str) -> list[tuple[int, str]]:
-    """Return numbered Markdown lines outside backtick and tilde fences."""
+def _visible_markdown_lines(text: str) -> list[tuple[int, str]]:
+    """Return numbered lines outside fences and top-level HTML comments."""
+    comment_lines: set[int] = set()
+    if "<!--" in text:
+        # Use CommonMark block ranges, not a delimiter search: an inline or
+        # fenced marker isn't a comment block, and its closing line is raw HTML.
+        for token in _MARKDOWN.parse(text):
+            if (
+                token.type == "html_block"
+                and token.level == 0
+                and token.map is not None
+                and token.content.lstrip(" ").startswith("<!--")
+            ):
+                start, end = token.map
+                comment_lines.update(range(start + 1, end + 1))
     result = []
     fence: tuple[str, int] | None = None
     # CommonMark line endings are CRLF, LF, or CR. Other Unicode separators
@@ -34,6 +47,8 @@ def unfenced_lines(text: str) -> list[tuple[int, str]]:
     if lines[-1] == "":
         lines.pop()
     for number, line in enumerate(lines, 1):
+        if number in comment_lines:
+            continue
         match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
         if match:
             marker, tail = match.groups()
@@ -55,7 +70,7 @@ def markdown_headings(text: str) -> list[tuple[int, int, str, str]]:
     """Return ATX headings with GitHub-style, duplicate-aware fragment IDs."""
     result = []
     used: set[str] = set()
-    for number, line in unfenced_lines(text):
+    for number, line in _visible_markdown_lines(text):
         match = re.match(r"^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$", line)
         if not match:
             continue
@@ -166,7 +181,7 @@ def _skip_code_span(line: str, start: int) -> int:
 def markdown_links(text: str) -> list[str]:
     """Read single-line inline links, including balanced labels/destinations."""
     result = []
-    for _, line in unfenced_lines(text):
+    for _, line in _visible_markdown_lines(text):
         brackets: list[tuple[bool, bool]] = []
         index = 0
         while index < len(line):

@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -787,3 +788,42 @@ def test_commonmark_line_endings_preserve_fences_and_heading_anchors(bundle, end
     result = validate(bundle)
     assert result.returncode == 1
     assert "incorrect anchor" in result.stderr
+
+
+@pytest.mark.parametrize("ending", ["\n", "\r\n", "\r"])
+def test_top_level_comment_blocks_hide_links_and_headings_without_opening_fences(ending):
+    resources = runpy.run_path(str(ROOT / "scripts/skill_resources.py"))
+
+    source = ending.join([
+        "  <!--",
+        "[Draft](missing.md)",
+        "## Details",
+        "```",
+        "--> [Still raw HTML](also-missing.md)",
+        "## Details",
+        "[Visible](#details)",
+        "<!-- [Trailing draft](more-missing.md)",
+    ])
+    tokens = MarkdownIt("commonmark").parse(source)
+    assert [token.map for token in tokens if token.type == "html_block"] == [[0, 5], [7, 8]]
+    assert resources["markdown_headings"](source) == [(6, 2, "Details", "details")]
+    assert resources["markdown_links"](source) == ["#details"]
+
+
+def test_comment_marker_inside_a_fence_does_not_hide_later_links():
+    resources = runpy.run_path(str(ROOT / "scripts/skill_resources.py"))
+
+    source = "```markdown\n<!-- still fenced\n```\n[Visible](kept.md)\n"
+    assert resources["markdown_links"](source) == ["kept.md"]
+
+
+def test_comment_does_not_make_a_reference_reachable(tmp_path):
+    resources = runpy.run_path(str(ROOT / "scripts/skill_resources.py"))
+
+    entry = tmp_path / "SKILL.md"
+    reference = tmp_path / "references/example.md"
+    reference.parent.mkdir()
+    reference.write_text("# Example\n", encoding="utf-8")
+    entry.write_text("# Skill\n\n<!-- [Example](references/example.md) -->\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="never linked directly"):
+        resources["validate_reference_resources"](tmp_path, frozenset({entry, reference}))
